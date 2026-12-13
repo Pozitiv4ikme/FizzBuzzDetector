@@ -1,5 +1,11 @@
-﻿public class FizzBuzzDetectorTests
+﻿/// <summary>
+/// Tests word replacement, formatting, and input validation.
+/// </summary>
+public class FizzBuzzDetectorTests
 {
+    /// <summary>
+    /// Checks the full four-line rhyme and its nine replacements.
+    /// </summary>
     [Fact]
     public void ShouldReplaceWordsInSampleText()
     {
@@ -22,6 +28,9 @@
         Assert.Equal(9, result.NumberOfCoincidences);
     }
 
+    /// <summary>
+    /// Checks that both inclusive length limits are accepted.
+    /// </summary>
     [Theory]
     [InlineData(7)]
     [InlineData(100)]
@@ -39,6 +48,9 @@
         Assert.Equal(0, result.NumberOfCoincidences);
     }
     
+    /// <summary>
+    /// Checks that null input throws the expected exception.
+    /// </summary>
     [Fact]
     public void ShouldThrownWhenInputIsNull()
     {
@@ -47,6 +59,9 @@
         Assert.Throws<ArgumentNullException>(() => detector.getOverlappings(null!));
     }
     
+    /// <summary>
+    /// Checks that lengths just outside the allowed range are rejected.
+    /// </summary>
     [Theory]
     [InlineData(6)]
     [InlineData(101)]
@@ -58,6 +73,9 @@
         Assert.Throws<ArgumentOutOfRangeException>(() => detector.getOverlappings(input));
     }
 
+    /// <summary>
+    /// Checks that symbols and whitespace are copied unchanged.
+    /// </summary>
     [Fact]
     public void ShouldKeepSymbolsAndWhitespaceUnchanged()
     {
@@ -73,6 +91,9 @@
         Assert.Equal(0, result.NumberOfCoincidences);
     }
     
+    /// <summary>
+    /// Checks that straight and curly apostrophes can join a contraction.
+    /// </summary>
     [Theory]
     [InlineData("One two It's.")]
     [InlineData("One two It’s.")]
@@ -89,6 +110,9 @@
         Assert.Equal(1, result.NumberOfCoincidences);
     }
     
+    /// <summary>
+    /// Checks that the fifteenth word contributes one replacement.
+    /// </summary>
     [Fact]
     public void ShouldCountFizzBuzzAsOne()
     {

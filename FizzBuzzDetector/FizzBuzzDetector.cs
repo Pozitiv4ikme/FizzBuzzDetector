@@ -1,7 +1,13 @@
 ﻿using System.Text;
 
+/// <summary>
+/// Replaces every third and fifth word with its FizzBuzz label.
+/// </summary>
 public class FizzBuzzDetector
 {
+    /// <summary>
+    /// Transforms the words in a string of 7 to 100 characters and counts the replacements.
+    /// </summary>
     public FizzBuzzResult getOverlappings(string input)
     {   
         // checking if input string is null (cannot be)
@@ -67,6 +73,11 @@ public class FizzBuzzDetector
         return new FizzBuzzResult(output.ToString(), numberOfCoincidences);
     }
     
+    /// <summary>
+    /// Determines whether the character at the specified index belongs to a word,
+    /// including internal apostrophes in contractions.
+    /// </summary>
+    /// <returns><c>true</c> if the character is part of a word; otherwise, <c>false</c>.</returns>
     private static bool IsWordCharacter(string text, int index)
     {
         char current = text[index];
